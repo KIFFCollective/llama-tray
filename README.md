@@ -35,8 +35,10 @@ model is loaded.
 3. Edit `models.ini`. Each `[section]` is one model, and its name is the model
    id. Keys are `llama-server` flags without the leading `--`. Settings in
    `[*]` apply to every model. Tips:
-   - Leave `n-gpu-layers` and `n-cpu-moe` unset. `llama-server` then fits
-     the model to your VRAM. Setting them by hand turns that off.
+   - Start with `n-gpu-layers` and `n-cpu-moe` unset. `llama-server` then
+     fits the model to your VRAM, filling in only what you leave unset. Fit
+     keeps 1 GiB free per device, so hand-set values can be faster once
+     you have measured them.
    - With two GPUs (for example a discrete card plus integrated graphics),
      pin the server to one with `device = Vulkan0`. List devices with
      `llama-server --list-devices`.
